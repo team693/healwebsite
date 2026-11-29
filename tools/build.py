@@ -17,7 +17,7 @@ Inside a page you can use:
 Run:  python3 tools/build.py            -> writes the live site (pretty URLs: /about/)
       python3 tools/build.py --preview DIR -> writes a copy with explicit index.html links
 """
-import os, re, sys, shutil
+import os, re, sys, shutil, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src', 'pages')
@@ -37,7 +37,14 @@ LOGO = ('<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100,185 C45,180
 def icon(name):
     with open(os.path.join(ICONS, name + '.svg')) as f:
         svg = f.read().strip()
-    return svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
+    # default 1em size keeps icons small even if the stylesheet fails to load
+    return svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" width="1em" height="1em" ', 1)
+
+
+def version(rel):
+    # short content hash, so browsers fetch the new file after every change
+    with open(os.path.join(ROOT, rel), 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
 def out_path(slug):
@@ -153,7 +160,7 @@ def page(slug, preview):
 <link rel="icon" href="{{{{root}}}}assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="{{{{root}}}}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="{{{{root}}}}assets/site.css">'''
+<link rel="stylesheet" href="{{{{root}}}}assets/site.css?v={version("assets/site.css")}">'''
     if slug == '404':
         head += '\n<meta name="robots" content="noindex">'
     content = f'''{nav_html(meta.get('nav', slug))}
@@ -161,7 +168,7 @@ def page(slug, preview):
 {body}
 </main>
 {FOOTER}
-<script src="{{{{root}}}}assets/site.js"></script>'''
+<script src="{{{{root}}}}assets/site.js?v={version("assets/site.js")}"></script>'''
     if preview and slug == 'index':
         # the artifact host adds its own document wrapper to the entry page
         html = f'<meta name="claude:viewport-fit-sides" content="cover">\n{head}\n{content}'
