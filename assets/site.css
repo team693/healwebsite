@@ -435,3 +435,25 @@ section[id]{scroll-margin-top:144px}
   .wide-photo{aspect-ratio:4/3}
   .story-art.photo{min-height:260px}
 }
+
+/* ---------- social updates ---------- */
+.updates{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s700);align-items:center}
+.follow{display:grid;gap:var(--s100);margin-top:var(--s200)}
+.follow-btn{display:grid;grid-template-columns:48px 1fr 20px;align-items:center;gap:var(--s200);padding:var(--s100) var(--s200) var(--s100) var(--s100);border-radius:var(--r-2xl);border:1px solid var(--line);background:#fff;text-decoration:none;transition:transform .5s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.follow-btn>svg:first-child{width:48px;height:48px;padding:var(--s100);border-radius:var(--r-xl);color:#fff;transition:transform .5s var(--ease)}
+.follow-btn>svg:last-child{width:20px;height:20px;color:var(--faint);transition:transform .5s var(--ease),color .3s var(--ease)}
+.follow-btn span{display:grid}
+.follow-btn b{font-size:16px;line-height:24px;font-weight:600}
+.follow-btn small{font-size:14px;line-height:20px;color:var(--muted)}
+.follow-btn:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow)}
+.follow-btn:hover>svg:first-child{transform:rotate(-6deg) scale(1.05)}
+.follow-btn:hover>svg:last-child{transform:translate(2px,-2px);color:var(--teal-deep)}
+.follow-btn:active{transform:translateY(0) scale(.99)}
+.follow-btn.fb>svg:first-child{background:#1877f2}
+.follow-btn.ig>svg:first-child{background:#d6249f}
+.follow-btn.li>svg:first-child{background:#0a66c2}
+.feed-card{border-radius:var(--r-3xl);background:var(--surface);padding:var(--s300);display:grid;gap:var(--s200);justify-items:center}
+.feed-card iframe{display:block;width:100%;max-width:500px;height:640px;border:none;border-radius:var(--r-lg);background:#fff;overflow:hidden}
+.feed-note{text-align:center;max-width:420px}
+@media (max-width:1024px){.updates{grid-template-columns:1fr}}
+@media (max-width:720px){.feed-card{padding:var(--s200)}.feed-card iframe{height:560px}}
