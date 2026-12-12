@@ -85,8 +85,23 @@
 
   /* same-origin embeds size to their content */
   document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) {
-    function fit() { try { f.style.height = f.contentWindow.document.documentElement.scrollHeight + 'px'; } catch (e) {} }
-    f.addEventListener('load', function () { fit(); setTimeout(fit, 600); setTimeout(fit, 2000); });
+    function fit() {
+      try {
+        // measure the content itself; the page's scrollHeight never drops below the frame's own height
+        var d = f.contentWindow.document, w = f.contentWindow, h = 0;
+        Array.prototype.forEach.call(d.body.children, function (el) {
+          var cs = w.getComputedStyle(el);
+          if (cs.position === 'fixed' || cs.display === 'none') return;
+          h = Math.max(h, el.getBoundingClientRect().bottom + w.scrollY + parseFloat(cs.marginBottom || 0));
+        });
+        f.style.height = Math.ceil(h || d.documentElement.scrollHeight) + 'px';
+      } catch (e) {}
+    }
+    f.addEventListener('load', function () {
+      fit(); setTimeout(fit, 600); setTimeout(fit, 2000);
+      // refit when the embedded page changes height, for example after a filter
+      try { if (window.ResizeObserver) new ResizeObserver(fit).observe(f.contentWindow.document.body); } catch (e) {}
+    });
     window.addEventListener('resize', fit);
   });
 

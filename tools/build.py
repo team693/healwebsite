@@ -25,7 +25,7 @@ ICONS = os.path.join(ROOT, 'tools', 'icons')
 SITE = 'https://www.healsocialfoundation.com'
 
 # slug -> output folder ('' is the home page). Slugs match the old Google Sites URLs so existing links keep working.
-PAGES = ['index', 'about', 'our-work', 'research-cphi', 'joinpartner', 'internship', 'eleven-labs', 'contact-us', 'donate', 'privacy', '404']
+PAGES = ['index', 'about', 'our-work', 'research-cphi', 'joinpartner', 'internship', 'eleven-labs', 'contact-us', 'donate', 'privacy', 'impact', '404']
 NAV = [('index', 'Home'), ('about', 'About'), ('our-work', 'Our work'),
        ('research-cphi', 'Research'), ('joinpartner', 'Get involved'), ('contact-us', 'Contact')]
 
@@ -161,7 +161,7 @@ def page(slug, preview):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{{{{root}}}}assets/site.css?v={version("assets/site.css")}">'''
-    if slug == '404':
+    if slug == '404' or meta.get('robots') == 'noindex':
         head += '\n<meta name="robots" content="noindex">'
     content = f'''{nav_html(meta.get('nav', slug))}
 <main id="main">
@@ -200,6 +200,13 @@ def build(out, preview=False):
         f.write(f'<!doctype html><meta charset="utf-8"><title>Heal Social Foundation</title><meta http-equiv="refresh" content="0; url={home}"><link rel="canonical" href="{SITE}/"><a href="{home}">Go to the home page</a>')
     # research page embed, served beside the page
     shutil.copy(os.path.join(ROOT, 'src', 'research-embed.html'), os.path.join(out, 'research-cphi', 'embed.html'))
+    # impact dashboard: a self contained page shown in an iframe on /impact/, so its styles never clash with the site's
+    with open(os.path.join(ROOT, 'src', 'impact-dashboard.html'), encoding='utf-8') as f:
+        dash = f.read().replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+    with open(os.path.join(out, 'impact', 'dashboard.html'), 'w', encoding='utf-8') as f:
+        f.write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                '<meta name="robots" content="noindex">\n' + dash + '\n</html>\n')
     if out != ROOT:
         shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(out, 'assets'), dirs_exist_ok=True)
 
