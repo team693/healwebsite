@@ -84,6 +84,9 @@
   });
 
   /* same-origin embeds size to their content */
+  document.querySelectorAll('.feed-open').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); a.closest('.feed-card').classList.add('on'); });
+  });
   document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) {
     function fit() {
       try {

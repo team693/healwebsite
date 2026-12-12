@@ -464,3 +464,13 @@ section[id]{scroll-margin-top:144px}
 .feed-note{text-align:center;max-width:420px}
 @media (max-width:1024px){.updates{grid-template-columns:1fr}}
 @media (max-width:720px){.feed-card{padding:var(--s200)}.feed-card iframe{height:560px}}
+/* phones: the feed loads only when asked for (saves a long scroll and mobile data) */
+.feed-open{display:none}
+@media (max-width:720px){.feed-card:not(.on) .feed-open{display:inline-flex}.feed-card:not(.on) iframe,.feed-card:not(.on) .feed-note{display:none}}
+/* phones: two photo columns and the six strongest photos */
+@media (max-width:720px){.gallery{columns:2;column-gap:var(--s100)}.gallery figure{margin-bottom:var(--s100)}.gallery figure.more{display:none}.gallery figcaption{font-size:12px;line-height:16px}}
+/* story pages: the short side column stays in view while the long story scrolls */
+.side-facts{list-style:none;margin:var(--s100) 0 0;padding:0;display:grid;gap:var(--s200)}
+.side-facts li{display:grid;grid-template-columns:64px 1fr;gap:var(--s200);align-items:baseline;font-size:14px;line-height:20px;color:var(--muted)}
+.side-facts b{font-size:20px;line-height:28px;font-weight:700;color:var(--teal-deep)}
+@media (min-width:1025px){.side-stick{position:sticky;top:112px}}
