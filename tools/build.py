@@ -26,7 +26,7 @@ SITE = 'https://www.healsocialfoundation.com'
 
 # slug -> output folder ('' is the home page). Slugs match the old Google Sites URLs so existing links keep working.
 PAGES = ['index', 'about', 'our-work', 'research-cphi', 'joinpartner', 'internship', 'eleven-labs', 'contact-us', 'donate', 'privacy', 'impact', '404']
-NAV = [('index', 'Home'), ('about', 'About'), ('our-work', 'Our work'),
+NAV = [('index', 'Home'), ('about', 'About'), ('our-work', 'Our work'), ('impact', 'Impact'),
        ('research-cphi', 'Research'), ('joinpartner', 'Get involved'), ('contact-us', 'Contact')]
 
 LOGO = ('<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100,185 C45,180 8,140 10,92 C68,88 106,126 100,185Z" fill="#d9535f" opacity=".9"/>'
@@ -125,6 +125,7 @@ FOOTER = '''<footer><div class="wrap">
     <div><h2>Organisation</h2><ul>
       <li><a href="{{url:about}}">About us</a></li>
       <li><a href="{{url:our-work}}">Our work</a></li>
+      <li><a href="{{url:impact}}">Impact</a></li>
       <li><a href="{{url:research-cphi}}">Research &amp; CPHI</a></li>
       <li><a href="{{url:eleven-labs}}">ElevenLabs programme</a></li>
     </ul></div>

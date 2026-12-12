@@ -93,7 +93,7 @@ p{margin:0}
 .menu-open .menu-btn i:nth-child(1){transform:rotate(45deg)} .menu-open .menu-btn i:nth-child(2){opacity:0;transform:scaleX(.2)} .menu-open .menu-btn i:nth-child(3){transform:rotate(-45deg)}
 .mobile-panel{position:fixed;inset:0;z-index:45;background:rgba(255,255,255,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:calc(96px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:var(--s75);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s var(--ease),visibility 0s linear .4s;overflow-y:auto}
 .menu-open .mobile-panel{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s var(--ease)}
-@media (min-width:1025px){.mobile-panel{display:none}}
+@media (min-width:1101px){.mobile-panel{display:none}}
 .mobile-panel a{text-decoration:none;font-size:30px;line-height:36px;font-weight:600;padding:var(--s100) 0;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .mobile-panel a[aria-current="page"]{color:var(--teal-deep)}
 .menu-open .mobile-panel a{opacity:1;transform:none}
@@ -215,6 +215,7 @@ a.card:hover .ic{transform:rotate(-6deg) scale(1.06)}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding-block:var(--s700) var(--s400);margin-top:var(--s300)}
 .foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--s400)}
+.foot a{overflow-wrap:anywhere}
 .foot h2{font-size:14px;line-height:20px;font-weight:600;margin-bottom:var(--s100)}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s75)}
 .foot a{text-decoration:none;color:var(--muted);font-size:14px;line-height:20px;transition:color .3s var(--ease)}
@@ -235,9 +236,11 @@ footer{border-top:1px solid var(--line);padding-block:var(--s700) var(--s400);ma
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- responsive ---------- */
-@media (max-width:1024px){
+@media (max-width:1100px){
   .nav-links{display:none}
   .menu-btn{display:grid}
+}
+@media (max-width:1024px){
   .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-grid,.split{grid-template-columns:1fr}
   .hero-art{max-width:300px;order:-1;justify-self:start}
